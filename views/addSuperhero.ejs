@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Agregar Superhéroe</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Agregar Superhéroe</h1>
+    <p><a class="link" href="/ui/dashboard">← Volver al dashboard</a></p>
+
+    <% if (errors && errors.length) { %>
+      <div class="errors">
+        <ul>
+          <% errors.forEach(function(e){ %><li><%= e %></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/ui/heroes/agregar" method="post" class="form">
+      <label>Nombre del superhéroe:<br>
+        <input type="text" name="nombreSuperHeroe" value="<%= old.nombreSuperHeroe || '' %>" required>
+      </label><br>
+
+      <label>Nombre real:<br>
+        <input type="text" name="nombreReal" value="<%= old.nombreReal || '' %>" required>
+      </label><br>
+
+      <label>Edad:<br>
+        <input type="number" name="edad" value="<%= old.edad || '' %>" required min="0">
+      </label><br>
+
+      <label>Planeta de origen:<br>
+        <input type="text" name="planetaOrigen" value="<%= old.planetaOrigen || '' %>">
+      </label><br>
+
+      <label>Debilidad:<br>
+        <input type="text" name="debilidad" value="<%= old.debilidad || '' %>">
+      </label><br>
+
+      <label>Poderes (separados por coma):<br>
+        <input type="text" name="poderes" value="<%= old.poderes || '' %>" required placeholder="ej: fuerza, velocidad">
+      </label><br>
+
+      <label>Aliados (separados por coma):<br>
+        <input type="text" name="aliados" value="<%= old.aliados || '' %>">
+      </label><br>
+
+      <label>Enemigos (separados por coma):<br>
+        <input type="text" name="enemigos" value="<%= old.enemigos || '' %>">
+      </label><br>
+
+      <button class="btn" type="submit">Crear</button>
+    </form>
+  </div>
+</body>
+</html>

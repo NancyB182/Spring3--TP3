@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Superhéroes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Listado de Superhéroes</h1>
+    <p><a class="btn" href="/ui/heroes/agregar">+ Agregar superhéroe</a></p>
+
+    <% if (!superheroes || superheroes.length === 0) { %>
+      <p>No hay superhéroes aún.</p>
+    <% } else { %>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Nombre real</th>
+            <th>Edad</th>
+            <th>Planeta</th>
+            <th>Poderes</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% superheroes.forEach(function(h) { %>
+            <tr>
+              <td><%= h.nombreSuperHeroe %></td>
+              <td><%= h.nombreReal %></td>
+              <td><%= h.edad %></td>
+              <td><%= h.planetaOrigen || 'Desconocido' %></td>
+              <td><%= (h.poderes || []).join(', ') %></td>
+              <td>
+                <a class="link" href="/ui/heroes/<%= h._id %>/editar">Editar</a>
+                |
+                <form action="/ui/heroes/<%= h._id %>/eliminar" method="post" style="display:inline;" onsubmit="return confirm('¿Confirmar eliminación?');">
+                  <button class="btn-danger" type="submit">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>
